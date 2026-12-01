@@ -107,6 +107,7 @@ func (server *Server) renderArticle(context *gin.Context, preview bool) {
 	data.Keywords = content.Tags
 	data.IsPost = true
 	data.Article = content
+	data.CanLike = !preview && content.Type == model.TypeArticle && content.Status == model.TypePublish
 	if content.ContentFormat != model.ContentHTML {
 		data.ReadingText = util.SplitReadingHeading(server.siteConfig.renderMarkdown(content.Content), content.Title)
 	}

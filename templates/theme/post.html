@@ -29,6 +29,14 @@
                     </div>
                     {{end}}
                     <div class="fluid-post-details{{if eq .Article.ContentFormat "html"}} fluid-html-post-details{{end}}">
+                    {{if .CanLike}}
+                    <div class="fluid-article-likes" data-article-like="/article/{{.Article.Cid}}/like">
+                        <button class="fluid-article-like-button" type="button" aria-pressed="false" aria-label="点赞" aria-describedby="article-like-count" disabled>
+                            点赞 <span id="article-like-count"></span>
+                        </button>
+                        <span class="fluid-article-like-status" role="status"></span>
+                    </div>
+                    {{end}}
                     <hr class="fluid-post-divider"/>
                     <div class="fluid-post-bottom-meta">
                         <div class="fluid-post-categories"><span>专栏</span> {{showCategories .Article.Categories}}</div>

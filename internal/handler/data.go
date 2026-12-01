@@ -21,6 +21,7 @@ type PageData struct {
 	Keywords         string
 	Description      string
 	IsPost           bool
+	CanLike          bool
 	Active           string
 	Message          string
 	CsrfToken        string
@@ -39,6 +40,7 @@ type PageData struct {
 	Meta        *model.MetaDto
 
 	Articles      *service.PageInfo[model.Content]
+	LikeCounts    map[int]int64
 	Comments      *service.PageInfo[model.CommentBo]
 	AdminComments *service.PageInfo[model.Comment]
 	Attachs       *service.PageInfo[model.Attach]

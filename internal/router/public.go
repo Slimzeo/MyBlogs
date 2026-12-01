@@ -12,6 +12,8 @@ func registerPublicRoutes(engine *gin.Engine, routes handler.PublicRouteHandlers
 	engine.GET("/article/:id", routes.Article)
 	engine.GET("/article/:id/preview", routes.ArticlePreview)
 	engine.GET("/article/:id/document", routes.ArticleDocument)
+	engine.GET("/article/:id/like", routes.ArticleLike)
+	engine.POST("/article/:id/like", csrf, routes.ArticleLike)
 	engine.POST("/comment", routes.Comment)
 	engine.GET("/category/:keyword", routes.Category)
 	engine.GET("/category/:keyword/:page", routes.Category)

@@ -208,7 +208,7 @@ func (s *Service) ArticlesByTypePaged(typ string, page, limit int) *PageInfo[mod
 	return NewPageInfo(list, page, limit, total)
 }
 
-// DeleteByCid removes a content row and its meta relationships.
+// DeleteByCid removes a content row, its likes and its meta relationships.
 // Mirrors deleteByCid.
 func (s *Service) DeleteByCid(cid int) error {
 	c, _ := s.GetContentByID(strconv.Itoa(cid))
@@ -217,6 +217,9 @@ func (s *Service) DeleteByCid(cid int) error {
 	}
 	err := s.db.Transaction(func(tx txLike) error {
 		if err := tx.Delete(&model.Content{}, cid).Error; err != nil {
+			return err
+		}
+		if err := tx.Where("cid = ?", cid).Delete(&model.ArticleLike{}).Error; err != nil {
 			return err
 		}
 		return tx.Where("cid = ?", cid).Delete(&model.Relationship{}).Error

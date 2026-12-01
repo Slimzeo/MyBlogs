@@ -138,6 +138,11 @@ func (server *Server) adminArticleList(context *gin.Context) {
 	limit := clampLimit(queryInt(context, "limit", 15), 15, 100)
 	data := server.baseData(context, "文章管理", "article")
 	data.Articles = server.service.ArticlesByTypePaged(model.TypeArticle, page, limit)
+	likeCounts, err := server.service.ArticleLikeCounts(data.Articles.List)
+	if err != nil {
+		log.Printf("list article like counts: %v", err)
+	}
+	data.LikeCounts = likeCounts
 	server.loadArticleMetas(&data)
 	server.render(context, http.StatusOK, "admin/article_list", data)
 }

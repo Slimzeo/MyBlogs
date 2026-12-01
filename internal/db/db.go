@@ -81,6 +81,7 @@ func index(value string, target byte) int {
 func autoMigrate(gdb *gorm.DB) error {
 	if err := gdb.AutoMigrate(
 		&model.Content{},
+		&model.ArticleLike{},
 		&model.Comment{},
 		&model.Meta{},
 		&model.User{},

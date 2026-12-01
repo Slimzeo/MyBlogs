@@ -13,6 +13,7 @@ type PublicRouteHandlers struct {
 	Article         gin.HandlerFunc
 	ArticlePreview  gin.HandlerFunc
 	ArticleDocument gin.HandlerFunc
+	ArticleLike     gin.HandlerFunc
 	Comment         gin.HandlerFunc
 	Category        gin.HandlerFunc
 	Tag             gin.HandlerFunc
@@ -112,6 +113,7 @@ func (server *Server) RouteHandlers() RouteHandlers {
 			Article:         server.article,
 			ArticlePreview:  server.articlePreview,
 			ArticleDocument: server.articleDocument,
+			ArticleLike:     server.articleLike,
 			Comment:         server.comment,
 			Category:        server.category,
 			Tag:             server.tag,

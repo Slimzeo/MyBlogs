@@ -482,6 +482,8 @@
             if (gallery) import('/user/js/projects.js?v=3').then(function (projects) { projects.mountProjects(gallery); });
             mountComments();
             mountArticleTOC();
+            var likes = document.querySelector('[data-article-like]');
+            if (likes) import('/user/js/article-likes.js?v=1').then(function (articleLikes) { articleLikes.mountArticleLikes(likes); });
             var prose = document.getElementById('post-content');
             if (prose) {
                 import('/user/js/markdown-math.js').then(function (math) {
